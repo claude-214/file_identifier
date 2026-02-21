@@ -1,3 +1,20 @@
-import mimetypes
-file_path= 'output.txt'
-mime_type, encoding = mimetypes.guess_type(file_path)
+# using magic numbers to identify the MIME type
+import magic 
+
+# using path lib to correct the fpaths so they are in the correct format
+from pathlib import Path
+
+#intialise magic object in order to identify files by bytes 
+mime= magic.Magic()
+
+# input the file path and strip it off external apostrophes -->""
+file_path= input(" file path  :").strip('"')
+
+#intialise path object as the path of the chosen file
+path= Path(file_path)
+
+#assign the mime type to a variable
+mime_type= mime.from_file(str(path))
+print(f'MIME type: {mime_type}')
+
+
